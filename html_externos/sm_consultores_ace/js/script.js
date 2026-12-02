@@ -37,6 +37,12 @@ function init() {
       { id: 'conclusionTexto', label: 'Conclusión' }
     ],
     nombreArchivoBase: 'Informe_Psicotecnico_ACE',
+    nombreArchivo: function() {
+      const v = id => document.getElementById(id).value.trim();
+      const partes = [v('solicitante'), v('nombre'), v('cargoPostulacion')];
+      if (partes.some(p => !p)) return '';
+      return [Botonera.fechaHoy(), ...partes].join('_');
+    },
     onResetExtra: function () {
       clasifManual = false;
       compContainer.innerHTML = '';

@@ -54,6 +54,12 @@ function init() {
       {id:'oportunidadTexto', label:'Oportunidad de mejora'}
     ],
     nombreArchivoBase: 'Informe_Psicotecnico',
+    nombreArchivo: function() {
+      const v = id => document.getElementById(id).value.trim();
+      const partes = [v('solicitante'), v('nombre'), v('cargoPostulacion')];
+      if (partes.some(p => !p)) return '';
+      return [Botonera.fechaHoy(), ...partes].join('_');
+    },
     onResetExtra: function() {
       document.getElementById('compContainer').innerHTML = '';
       renderPreview();
