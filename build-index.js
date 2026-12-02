@@ -34,6 +34,14 @@ function getFolderDisplayName(folderPath, defaultName) {
   return defaultName;
 }
 
+// Versiones "sin gráfico": siguen en el repo y abren por URL directa, pero no se
+// listan en el menú porque el check "Mostrar gráfico" de la versión con gráfico las
+// reemplaza. Para volver a mostrarlas, sacar la ruta de esta lista.
+const OCULTOS_DEL_MENU = [
+  'generico/informe_generico.html',
+  'sm_consultores/generador_informe_psicotecnico.html'
+];
+
 function scanDirectory(currentPath, relativePath = '') {
   const items = fs.readdirSync(currentPath, { withFileTypes: true });
   const result = [];
@@ -51,7 +59,7 @@ function scanDirectory(currentPath, relativePath = '') {
           items: subItems
         });
       }
-    } else if (item.isFile() && item.name.endsWith('.html')) {
+    } else if (item.isFile() && item.name.endsWith('.html') && !OCULTOS_DEL_MENU.includes(itemRelativePath)) {
       const defaultTitle = item.name.replace('.html', '').replace(/[-_]/g, ' ');
       result.push({
         type: 'file',
