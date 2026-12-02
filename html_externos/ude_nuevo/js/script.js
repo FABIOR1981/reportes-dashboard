@@ -68,6 +68,12 @@ Botonera.init({
     {id:'profCargo', label:'Especialidad / Cargo profesional'}
   ],
   nombreArchivoBase: 'informe',
+  nombreArchivo: function() {
+    const v = id => document.getElementById(id).value.trim();
+    const partes = [v('institucion'), (v('nombres') + ' ' + v('apellidos')).trim(), v('cargo')];
+    if (partes.some(p => !p)) return '';
+    return [Botonera.fechaHoy(), ...partes].join('_');
+  },
   onResetExtra: function() {
     document.getElementById('prefijo').value = 'al';
     document.getElementById('fechaInforme').value = new Date().toISOString().slice(0,10);
