@@ -48,7 +48,11 @@ function renderGraficoCompetencias(datos) {
   const cont = document.getElementById('graficoCompetenciasContainer');
   if (!cont) return;
 
-  if (!datos || datos.length === 0) {
+  const chk = document.getElementById('mostrarGrafico');
+  const btnTipo = document.getElementById('tipoGraficoBtn');
+  if (btnTipo && chk) btnTipo.disabled = !chk.checked;
+
+  if (!datos || datos.length === 0 || (chk && !chk.checked)) {
     cont.style.display = 'none';
     cont.innerHTML = '';
     return;

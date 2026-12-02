@@ -18,7 +18,7 @@ function init() {
   const campos = [
     'tituloInforme', 'destinatario', 'fechaInforme', 'resumen', 'desarrollo',
     'conclusion', 'clasifObservaciones', 'firmanteNombre', 'firmanteCargo', 'firmanteContacto',
-    'chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion', 'chkFirma'
+    'chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion', 'chkFirma', 'mostrarGrafico'
   ];
 
   campos.forEach(function(id) {

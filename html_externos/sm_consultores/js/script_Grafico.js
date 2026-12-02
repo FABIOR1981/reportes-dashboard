@@ -39,7 +39,7 @@ function init() {
     camposGuardables: ['fechaInforme','elaboradoPor','consultoria','logoNombre','logoLeyenda',
       'nombre','cargoPostulacion','fechaNac','edad','ci','contacto',
       'fechaEval','horaEval','solicitante','cargoEvaluado',
-      'enfoqueTexto','conclusionTexto','oportunidadTexto'],
+      'enfoqueTexto','conclusionTexto','oportunidadTexto','mostrarGrafico'],
     camposNoLimpiar: ['logoNombre','logoLeyenda'],
     camposOrtografia: [
       {id:'enfoqueTexto', label:'Enfoque / Objetivo'},

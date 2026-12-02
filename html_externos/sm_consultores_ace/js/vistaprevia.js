@@ -115,7 +115,7 @@ function updatePreview() {
     }
   });
   renderGraficoCompetencias(graficables);
-  document.getElementById('out-pieGrafico').innerHTML = pieGraficoPartes(val('pieGraficoTexto'), graficables)
+  document.getElementById('out-pieGrafico').innerHTML = !document.getElementById('mostrarGrafico').checked ? '' : pieGraficoPartes(val('pieGraficoTexto'), graficables)
     .map(p => '<div class="body-text">' + p.map(x => x.bold ? '<b>' + escapeHTML(x.t) + '</b>' : escapeHTML(x.t)).join('') + '</div>')
     .join('');
 }

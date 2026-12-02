@@ -204,7 +204,8 @@ window.downloadWord = async function () {
 
     const datosGrafico = competencias.filter(c => c.nombre && parseFloat(c.maximo) > 0)
       .map(c => ({ nombre: c.nombre, puntaje: parseFloat(c.puntaje) || 0, maximo: parseFloat(c.maximo) }));
-    const resultadoParrafo = pieGraficoPartes(v('pieGraficoTexto'), datosGrafico).map(partes => new Paragraph({
+    const mostrarGrafico = document.getElementById('mostrarGrafico').checked;
+    const resultadoParrafo = !mostrarGrafico ? [] : pieGraficoPartes(v('pieGraficoTexto'), datosGrafico).map(partes => new Paragraph({
       alignment: AlignmentType.JUSTIFIED, spacing: { before: 120, after: 120 },
       children: partes.map(p => run(p.t, { bold: p.bold }))
     }));
@@ -272,7 +273,7 @@ window.downloadWord = async function () {
       fortalezas,
       [banner('Debilidades', dianaImg)],
       parrafos(v('debilidadesTexto')),
-      [new Paragraph({ spacing: { before: 240, after: 120 }, children: [run('Gráfica Competencias y habilidades', { bold: true, size: 24 })] })],
+      mostrarGrafico ? [new Paragraph({ spacing: { before: 240, after: 120 }, children: [run('Gráfica Competencias y habilidades', { bold: true, size: 24 })] })] : [],
       graficoParrafos,
       resultadoParrafo,
       [banner('Conclusión', dianaImg)],

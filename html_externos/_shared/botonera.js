@@ -125,7 +125,7 @@ window.Botonera = (function() {
     const data = {};
     cfg.camposGuardables.forEach(function(id) {
       const el = document.getElementById(id);
-      if (el) data[id] = el.value;
+      if (el) data[id] = el.type === 'checkbox' ? el.checked : el.value;
     });
     document.querySelectorAll('input[type="radio"]:checked').forEach(function(r) {
       data[r.name] = r.value;
@@ -190,7 +190,10 @@ window.Botonera = (function() {
             });
           } else {
             const el = document.getElementById(key);
-            if (el) el.value = data[key];
+            if (el) {
+              if (el.type === 'checkbox') el.checked = data[key] === true;
+              else el.value = data[key];
+            }
           }
         });
         if (cfg.onLoadExtra) cfg.onLoadExtra(data);

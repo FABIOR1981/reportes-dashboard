@@ -26,7 +26,7 @@ function init() {
     camposGuardables: ['fechaInforme', 'elaboradoPor', 'consultoria', 'logoNombre', 'logoLeyenda',
       'nombre', 'cargoPostulacion', 'ci', 'contacto',
       'fechaEval', 'horaEval', 'solicitante', 'cargoEvaluado', 'objetivoTexto',
-      'enfoqueTexto', 'fortalezasTexto', 'debilidadesTexto', 'pieGraficoTexto', 'conclusionTexto'],
+      'enfoqueTexto', 'fortalezasTexto', 'debilidadesTexto', 'pieGraficoTexto', 'conclusionTexto', 'mostrarGrafico'],
     camposNoLimpiar: ['logoNombre', 'logoLeyenda'],
     camposOrtografia: [
       { id: 'objetivoTexto', label: 'Objetivo' },
