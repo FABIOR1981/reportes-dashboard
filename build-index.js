@@ -34,12 +34,13 @@ function getFolderDisplayName(folderPath, defaultName) {
   return defaultName;
 }
 
-// Versiones "sin gráfico": siguen en el repo y abren por URL directa, pero no se
-// listan en el menú porque el check "Mostrar gráfico" de la versión con gráfico las
-// reemplaza. Para volver a mostrarlas, sacar la ruta de esta lista.
+// Versiones reemplazadas por otra (sin gráfico -> check "Mostrar gráfico"; UDE -> UDE nuevo):
+// siguen en el repo y abren por URL directa, pero no se listan en el menú.
+// Para volver a mostrarlas, sacar la ruta de esta lista.
 const OCULTOS_DEL_MENU = [
   'generico/informe_generico.html',
-  'sm_consultores/generador_informe_psicotecnico.html'
+  'sm_consultores/generador_informe_psicotecnico.html',
+  'ude/generador_informe_psicolaboral.html'
 ];
 
 function scanDirectory(currentPath, relativePath = '') {
