@@ -8,6 +8,7 @@ window.Botonera = (function() {
     camposNoLimpiar: [],
     camposOrtografia: [],
     nombreArchivoBase: 'informe',
+    nombreArchivo: null,
     onResetExtra: null,
     onLoadExtra: null,
     statusId: 'status',
@@ -132,6 +133,20 @@ window.Botonera = (function() {
     return data;
   }
 
+  function nombreJson() {
+    const propio = cfg.nombreArchivo ? cfg.nombreArchivo() : '';
+    const limpio = String(propio || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 150);
+    if (limpio) return limpio + '.json';
+    const base = (document.getElementById(cfg.camposGuardables[0])?.value || cfg.nombreArchivoBase)
+      .replace(/\s+/g, '_');
+    return 'DATOS_INFORME_' + base + '.json';
+  }
+
+  function fechaHoy() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Montevideo' })
+      .format(new Date()).replace(/-/g, '');
+  }
+
   function guardarDatos() {
     try {
       const data = gatherFormData();
@@ -139,10 +154,8 @@ window.Botonera = (function() {
       const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const nombre = (document.getElementById(cfg.camposGuardables[0])?.value || cfg.nombreArchivoBase)
-        .replace(/\s+/g, '_');
       a.href = url;
-      a.download = 'DATOS_INFORME_' + nombre + '.json';
+      a.download = nombreJson();
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -460,6 +473,7 @@ window.Botonera = (function() {
 
   return {
     init: init,
+    fechaHoy: fechaHoy,
     pedirNombreArchivo: pedirNombreArchivo,
     guardarBlob: guardarBlob
   };
