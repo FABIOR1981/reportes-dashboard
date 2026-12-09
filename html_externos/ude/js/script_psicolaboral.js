@@ -320,6 +320,8 @@
       });
 
       // ----- Tabla de recomendación -----
+      var chkOn = await CheckWord.crear(true, '#' + NAVY);
+      var chkOff = await CheckWord.crear(false, '#' + NAVY);
       function recCell(label, checked){
         return [
           new TableCell({
@@ -335,7 +337,7 @@
             verticalAlign: VerticalAlign.CENTER,
             margins: { top: 140, bottom: 140, left: 120, right: 120 },
             borders: { top:{style:BorderStyle.SINGLE,size:4,color:BORDER_COLOR}, bottom:{style:BorderStyle.SINGLE,size:4,color:BORDER_COLOR}, left:{style:BorderStyle.SINGLE,size:4,color:BORDER_COLOR}, right:{style:BorderStyle.SINGLE,size:4,color:BORDER_COLOR} },
-            children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: checked ? '☑' : '☐', bold: true, color: NAVY, size: 26 })] })]
+            children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [CheckWord.run(checked ? chkOn : chkOff)] })]
           })
         ];
       }

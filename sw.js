@@ -22,7 +22,7 @@
 // actualización.
 // ============================================================
 
-const CACHE_VERSION = 'v3.0.17';
+const CACHE_VERSION = 'v3.0.18';
 const CACHE_NAME = 'reportes-dashboard-' + CACHE_VERSION;
 
 // La lista de archivos a precachear YA NO vive acá a mano — la genera

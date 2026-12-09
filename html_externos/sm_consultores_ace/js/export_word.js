@@ -218,6 +218,8 @@ window.downloadWord = async function () {
       ] })
     ] : [];
 
+    const chkOn = await CheckWord.crear(true, '#' + TEAL);
+    const chkOff = await CheckWord.crear(false, '#' + TEAL);
     function clasifRow(label) {
       return new TableRow({ children: [
         celda(label, { fill: GRAY_BG, bold: true, ancho: 75, size: 20 }),
@@ -226,7 +228,7 @@ window.downloadWord = async function () {
           margins: { top: 120, bottom: 120, left: 120, right: 120 },
           borders: thinBorders(), verticalAlign: VerticalAlign.CENTER,
           children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-            new TextRun({ text: clasif === label ? '✓' : '☐', bold: true, color: TEAL, size: 26 })
+            CheckWord.run(clasif === label ? chkOn : chkOff)
           ] })]
         })
       ] });

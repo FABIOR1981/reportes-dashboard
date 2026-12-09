@@ -483,6 +483,8 @@ window.downloadWord = async function() {
     }
 
     // Tabla Clasificación
+    const chkOn = await CheckWord.crear(true, '#' + TEAL);
+    const chkOff = await CheckWord.crear(false, '#' + TEAL);
     function clasifRow(label, checked) {
       return new TableRow({ children: [
         new TableCell({
@@ -502,7 +504,7 @@ window.downloadWord = async function() {
           borders: thinBorders(),
           verticalAlign: VerticalAlign.CENTER,
           children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-            new TextRun({ text: checked ? '✓' : '☐', bold: true, color: TEAL, size: 26 })
+            CheckWord.run(checked ? chkOn : chkOff)
           ]})]
         })
       ]});
