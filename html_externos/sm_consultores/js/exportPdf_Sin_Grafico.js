@@ -20,7 +20,7 @@ window.downloadPDF = async function() {
   // de la sección "@media print" (en style_psicotecnico.css) es el que
   // define qué se ve en el PDF resultante.
   const tituloOriginal = document.title;
-  document.title = `INFORME_EVALUACION_PSICOTECNICA_${(val('nombre') || 'postulante').trim().replace(/\s+/g, '_')}`;
+  document.title = `INFORME_EVALUACION_PSICOLABORAL_${(val('nombre') || 'postulante').trim().replace(/\s+/g, '_')}`;
 
   const restaurar = function() {
     document.title = tituloOriginal;

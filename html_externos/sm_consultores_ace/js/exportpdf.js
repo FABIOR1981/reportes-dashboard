@@ -6,7 +6,7 @@ window.downloadPDF = function () {
 
   // El título del documento es el nombre sugerido del PDF
   const tituloOriginal = document.title;
-  document.title = `INFORME_EVALUACION_PSICOTECNICA_${(val('nombre') || 'postulante').trim().replace(/\s+/g, '_')}`;
+  document.title = `INFORME_EVALUACION_PSICOLABORAL_${(val('nombre') || 'postulante').trim().replace(/\s+/g, '_')}`;
 
   const restaurar = function () {
     document.title = tituloOriginal;

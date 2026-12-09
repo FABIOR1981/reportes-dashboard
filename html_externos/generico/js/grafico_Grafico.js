@@ -390,7 +390,7 @@ async function generarImagenGraficoParaWord() {
 }
 
 // Helpers compartidos por los estilos nuevos (torta, anillo, columnas).
-// Mismos criterios que los del psicotécnico: semáforo verde >=70%, bronce 40-69%, rojo <40%.
+// Mismos criterios que los del psicolaboral: semáforo verde >=70%, bronce 40-69%, rojo <40%.
 const FUENTE_GRAFICO = 'font-family="Segoe UI, Arial, sans-serif"';
 
 function colorPorcentaje(pct) {
@@ -490,7 +490,7 @@ function dibujarColumnas(cont, datos) {
   envolverSvg(cont, ancho, alto, g);
 }
 
-// Torta y anillo. Portados del psicotécnico (con gráfico), mismos colores y reglas.
+// Torta y anillo. Portados del psicolaboral (con gráfico), mismos colores y reglas.
 function dibujarTorta(cont, datos) {
   const niveles = [
     { etiqueta: 'Alto (70% o más)', color: colorPorcentaje(100), nombres: [] },

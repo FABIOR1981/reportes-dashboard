@@ -28,7 +28,7 @@ window.downloadPDF = async function() {
   // El navegador usa el <title> de la página como nombre sugerido en el
   // diálogo de "Guardar como PDF" — lo dejamos armado con el mismo nombre
   // que usaba el método anterior, para no perder esa comodidad.
-  document.title = `INFORME_EVALUACION_PSICOTECNICA_${(val('nombre') || 'postulante').trim().replace(/\s+/g, '_')}`;
+  document.title = `INFORME_EVALUACION_PSICOLABORAL_${(val('nombre') || 'postulante').trim().replace(/\s+/g, '_')}`;
 
   const restaurar = function() {
     document.title = tituloOriginal;
@@ -50,7 +50,7 @@ window.downloadPDF = async function() {
 
 // ============================================================
 //  EXPORTACIÓN A WORD (.docx) – SM Consultores
-//  Diseño fiel a la vista previa del informe psicotécnico
+//  Diseño fiel a la vista previa del informe psicolaboral
 //  Agregar al final de script.js
 // ============================================================
 

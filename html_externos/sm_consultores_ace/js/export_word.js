@@ -46,7 +46,7 @@ window.downloadWord = async function () {
       ctx.fillText('Informe:', 76 * sS, 125 * sS);
       ctx.font = `${25 * tS}px "Segoe UI", Arial, sans-serif`;
       ctx.fillText('Resultados de Evaluación', 76 * sS, 185 * sS);
-      ctx.fillText('Psicotécnica', 76 * sS, 235 * sS);
+      ctx.fillText('Psicolaboral', 76 * sS, 235 * sS);
       ctx.textAlign = 'right';
       ctx.font = `italic ${19 * tS}px Georgia, "Times New Roman", serif`;
       const p = (v('logoNombre') || 'Shalon Morales').split(/\s+/);
@@ -263,7 +263,7 @@ window.downloadWord = async function () {
       [new Paragraph({ spacing: { before: 240, after: 160 }, alignment: AlignmentType.JUSTIFIED, children: [
         run('A solicitud de la empresa '), run(solicitante || '–', { bold: true }),
         run(', el día ' + diaSemana(v('fechaEval')) + ' '), run(fmtFechaMayus(v('fechaEval')), { bold: true }),
-        run(' se realizó una evaluación psicotécnica teniendo como objetivo de esta instancia evaluar las competencias y habilidades requeridas para el cargo '),
+        run(' se realizó una evaluación psicolaboral teniendo como objetivo de esta instancia evaluar las competencias y habilidades requeridas para el cargo '),
         run(v('cargoEvaluado') || '–', { bold: true })
       ] })],
       [banner('Objetivo', tablaImg)],
@@ -287,7 +287,7 @@ window.downloadWord = async function () {
       footers: { default: pie },
       children: children
     }] }));
-    await Botonera.guardarBlob(blob, 'Informe_Psicotecnico_ACE_' + (nombre || 'postulante').replace(/\s+/g, '_') + '.docx');
+    await Botonera.guardarBlob(blob, 'Informe_Psicolaboral_ACE_' + (nombre || 'postulante').replace(/\s+/g, '_') + '.docx');
     if (status) status.textContent = '✔ Word descargado con éxito.';
   } catch (e) {
     console.error(e);

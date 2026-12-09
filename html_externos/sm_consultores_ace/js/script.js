@@ -36,7 +36,7 @@ function init() {
       { id: 'pieGraficoTexto', label: 'Pie de gráfico' },
       { id: 'conclusionTexto', label: 'Conclusión' }
     ],
-    nombreArchivoBase: 'Informe_Psicotecnico_ACE',
+    nombreArchivoBase: 'Informe_Psicolaboral_ACE',
     nombreArchivo: function() {
       const v = id => document.getElementById(id).value.trim();
       const partes = [v('solicitante'), v('nombre'), v('cargoPostulacion')];

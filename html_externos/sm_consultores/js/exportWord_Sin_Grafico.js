@@ -1,6 +1,6 @@
 // ============================================================
 //  EXPORTACIÓN A WORD (.docx) – SM Consultores
-//  Diseño fiel a la vista previa del informe psicotécnico
+//  Diseño fiel a la vista previa del informe psicolaboral
 //  Agregar al final de script.js
 // ============================================================
 
@@ -21,7 +21,7 @@ window.downloadWord = async function() {
       alert('La librería docx no está cargada. Verificá la etiqueta <script> en el HTML.');
       return;
     }
-    const nombreArchivoElegido = 'Informe_Psicotecnico_' + (val('nombre') || 'postulante').trim().replace(/\s+/g, '_') + '.docx';
+    const nombreArchivoElegido = 'Informe_Psicolaboral_' + (val('nombre') || 'postulante').trim().replace(/\s+/g, '_') + '.docx';
     const {
       Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
       WidthType, BorderStyle, AlignmentType, VerticalAlign, ShadingType,
@@ -66,7 +66,7 @@ window.downloadWord = async function() {
       context.fillText('Informe:', 76 * sourceScale, 125 * sourceScale);
       context.font = `${25 * textScale}px "Segoe UI", Arial, sans-serif`;
       context.fillText('Resultados de Evaluación', 76 * sourceScale, 185 * sourceScale);
-      context.fillText('Psicotécnica', 76 * sourceScale, 235 * sourceScale);
+      context.fillText('Psicolaboral', 76 * sourceScale, 235 * sourceScale);
 
       context.textAlign = 'right';
       context.font = `italic ${19 * textScale}px Georgia, "Times New Roman", serif`;
@@ -331,7 +331,7 @@ window.downloadWord = async function() {
       new Paragraph({ spacing: { before: 240, after: 160 }, alignment: AlignmentType.JUSTIFIED, children: [
         new TextRun({ text: 'A solicitud de ', color: INK, size: 21, font: 'Calibri' }),
         new TextRun({ text: solicitante || 'la empresa', bold: true, color: INK, size: 21, font: 'Calibri' }),
-        new TextRun({ text: ', se realizó una evaluación psicotécnica a la Sra./Sr. ', color: INK, size: 21, font: 'Calibri' }),
+        new TextRun({ text: ', se realizó una evaluación psicolaboral a la Sra./Sr. ', color: INK, size: 21, font: 'Calibri' }),
         new TextRun({ text: nombre || '–', bold: true, color: INK, size: 21, font: 'Calibri' }),
         new TextRun({ text: '.', color: INK, size: 21, font: 'Calibri' })
       ]}),

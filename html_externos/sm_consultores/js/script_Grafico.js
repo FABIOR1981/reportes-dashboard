@@ -46,7 +46,7 @@ function init() {
       {id:'conclusionTexto', label:'Conclusión'},
       {id:'oportunidadTexto', label:'Oportunidad de mejora'}
     ],
-    nombreArchivoBase: 'Informe_Psicotecnico_Grafico',
+    nombreArchivoBase: 'Informe_Psicolaboral_Grafico',
     nombreArchivo: function() {
       const v = id => document.getElementById(id).value.trim();
       const partes = [v('solicitante'), v('nombre'), v('cargoPostulacion')];
