@@ -19,8 +19,8 @@
 window.DICCIONARIO_BASE = [
 
   // ---------- Términos del rubro / disciplina ----------
-  'psic', 'psicolaboral', 'psicolaborales', 'psicotécnico', 'psicotécnica',
-  'psicotécnicos', 'psicotécnicas', 'psicotecnico', 'psicométrico', 'psicométrica',
+  'psic', 'psicolaboral', 'psicolaborales',
+  'psicométrico', 'psicométrica',
   'psicométricos', 'psicométricas', 'psicodiagnóstico', 'psicodiagnósticos',
   'psicoeducativo', 'psicosocial', 'psicoafectivo', 'sociolaboral',
   'ansiógeno', 'ansiógenos', 'ansiógena', 'ansiógenas',

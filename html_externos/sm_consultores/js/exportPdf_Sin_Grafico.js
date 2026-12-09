@@ -17,7 +17,7 @@ window.downloadPDF = async function() {
   // fuente distinto al Word, y gráficos cortados. window.print() usa el
   // mismo motor que ya dibuja la vista previa en pantalla — sin
   // aproximaciones — así que el resultado sale idéntico al Word. El CSS
-  // de la sección "@media print" (en style_psicotecnico.css) es el que
+  // de la sección "@media print" (en style_psicolaboral.css) es el que
   // define qué se ve en el PDF resultante.
   const tituloOriginal = document.title;
   document.title = `INFORME_EVALUACION_PSICOLABORAL_${(val('nombre') || 'postulante').trim().replace(/\s+/g, '_')}`;

@@ -39,7 +39,7 @@ function getFolderDisplayName(folderPath, defaultName) {
 // Para volver a mostrarlas, sacar la ruta de esta lista.
 const OCULTOS_DEL_MENU = [
   'generico/informe_generico.html',
-  'sm_consultores/generador_informe_psicotecnico.html',
+  'sm_consultores/generador_informe_psicolaboral.html',
   'ude/generador_informe_psicolaboral.html'
 ];
 

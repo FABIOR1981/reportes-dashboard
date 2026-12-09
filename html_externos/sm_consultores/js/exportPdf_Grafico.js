@@ -20,7 +20,7 @@ window.downloadPDF = async function() {
   // mismo motor que ya dibuja la vista previa en pantalla — sin
   // aproximaciones — así que el resultado sale idéntico al Word: texto
   // vectorial real, kerning correcto, SVG escalado correctamente. El CSS
-  // de la sección "@media print" (en style_psicotecnico_Grafico.css) es
+  // de la sección "@media print" (en style_psicolaboral_Grafico.css) es
   // el que define qué se ve en el PDF resultante (oculta el panel del
   // formulario, muestra solo las 3 páginas, un salto de página por cada
   // una, fuerza que se impriman los colores de fondo).
