@@ -62,7 +62,7 @@ function renderPreview(){
   const horaTxt = val('horaEval') ? ` / Hora: ${val('horaEval')}` : '';
   setText('out-fechaHoraEval', (val('fechaEval') ? fmtDateLong(val('fechaEval')) : '-') + horaTxt);
   setText('out-solicitante', val('solicitante'));
-  setText('out-cargoEvaluado', '"' + (val('cargoEvaluado') || '-') + '"');
+  setText('out-cargoEvaluado', '"' + (val('cargoPostulacion') || '-') + '"');
 
   setText('out-enfoqueTexto', val('enfoqueTexto'));
   setText('out-conclusionTexto', val('conclusionTexto'));

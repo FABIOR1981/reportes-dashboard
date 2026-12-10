@@ -76,7 +76,7 @@ function updatePreview() {
   setText('out-solicitante', val('solicitante'));
   setText('out-diaSemana', diaSemana(val('fechaEval')));
   setText('out-fechaEvalIntro', fmtFechaMayus(val('fechaEval')));
-  setText('out-cargoEvaluado', val('cargoEvaluado'));
+  setText('out-cargoEvaluado', val('cargoPostulacion'));
   setText('out-objetivoTexto', val('objetivoTexto'));
   setText('out-enfoqueTexto', val('enfoqueTexto'));
   setText('out-debilidadesTexto', val('debilidadesTexto'));

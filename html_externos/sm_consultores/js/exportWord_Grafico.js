@@ -186,7 +186,6 @@ window.downloadWord = async function() {
     const fechaEval        = v('fechaEval');
     const horaEval         = v('horaEval');
     const solicitante      = v('solicitante');
-    const cargoEvaluado    = v('cargoEvaluado');
     const enfoqueTexto     = v('enfoqueTexto');
     const conclusionTexto  = v('conclusionTexto');
     const oportunidadTexto = v('oportunidadTexto');
@@ -378,7 +377,7 @@ window.downloadWord = async function() {
     // del banner "Objetivo" — igual que en la vista previa/HTML, donde
     // <div class="body-text"> aparece justo debajo de la fila del título
     // "Objetivo", no antes. No existe un campo "objetivoTexto" separado
-    // en el formulario: este texto (con "cargoEvaluado" insertado) es el
+    // en el formulario: este texto (con el cargo insertado) es el
     // contenido real y único de esta sección.
     // BUG CORREGIDO (dos partes):
     //  1) Antes este párrafo estaba mezclado dentro de "introParagraphs",
@@ -391,7 +390,7 @@ window.downloadWord = async function() {
     const objetivoParagraphs = [
       new Paragraph({ spacing: { after: 160 }, alignment: AlignmentType.JUSTIFIED, children: [
         new TextRun({ text: 'El presente informe tiene como objetivo evaluar las competencias de la/el postulante, para lo cual se llevó a cabo una entrevista psicolaboral. Dicha instancia tuvo como finalidad analizar las competencias necesarias para el adecuado desempeño de las tareas correspondientes al cargo ', color: INK, size: 21, font: 'Calibri' }),
-        new TextRun({ text: cargoEvaluado || '–', bold: true, color: INK, size: 21, font: 'Calibri' }),
+        new TextRun({ text: cargoPostulacion || '–', bold: true, color: INK, size: 21, font: 'Calibri' }),
         new TextRun({ text: '. A continuación, se presentan los resultados obtenidos y el puntaje alcanzado en cada una de las competencias evaluadas.', color: INK, size: 21, font: 'Calibri' })
       ]})
     ];

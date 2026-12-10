@@ -266,7 +266,7 @@ window.downloadWord = async function () {
         run('A solicitud de la empresa '), run(solicitante || '–', { bold: true }),
         run(', el día ' + diaSemana(v('fechaEval')) + ' '), run(fmtFechaMayus(v('fechaEval')), { bold: true }),
         run(' se realizó una evaluación psicolaboral teniendo como objetivo de esta instancia evaluar las competencias y habilidades requeridas para el cargo '),
-        run(v('cargoEvaluado') || '–', { bold: true })
+        run(v('cargoPostulacion') || '–', { bold: true })
       ] })],
       [banner('Objetivo', tablaImg)],
       parrafos(v('objetivoTexto')),

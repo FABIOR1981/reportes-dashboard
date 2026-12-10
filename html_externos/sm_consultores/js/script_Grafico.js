@@ -38,7 +38,7 @@ function init() {
   Botonera.init({
     camposGuardables: ['fechaInforme','elaboradoPor','consultoria','logoNombre','logoLeyenda',
       'nombre','cargoPostulacion','fechaNac','edad','ci','contacto',
-      'fechaEval','horaEval','solicitante','cargoEvaluado',
+      'fechaEval','horaEval','solicitante',
       'enfoqueTexto','conclusionTexto','oportunidadTexto','mostrarGrafico'],
     camposNoLimpiar: ['logoNombre','logoLeyenda'],
     camposOrtografia: [
