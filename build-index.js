@@ -54,11 +54,11 @@ function scanDirectory(currentPath, relativePath = '') {
     if (item.isDirectory()) {
       const subItems = scanDirectory(fullPath, itemRelativePath);
       if (subItems.length > 0) {
-        result.push({
-          type: 'folder',
-          name: getFolderDisplayName(fullPath, item.name),
-          items: subItems
-        });
+        const name = getFolderDisplayName(fullPath, item.name);
+        // Carpetas con el mismo nombre.txt comparten entrada en el menú sin mover archivos
+        const existente = result.find(r => r.type === 'folder' && r.name === name);
+        if (existente) existente.items.push(...subItems);
+        else result.push({ type: 'folder', name, items: subItems });
       }
     } else if (item.isFile() && item.name.endsWith('.html') && !OCULTOS_DEL_MENU.includes(itemRelativePath)) {
       const defaultTitle = item.name.replace('.html', '').replace(/[-_]/g, ' ');
