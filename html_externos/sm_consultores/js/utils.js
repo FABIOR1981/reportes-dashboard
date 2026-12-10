@@ -1,11 +1,6 @@
 // ============================================================
 //  SM CONSULTORES – utils.js
-//  Único archivo 100% compartido entre "sin gráfico" y "con gráfico".
-//  Usado por: vistaPrevia_Sin_Grafico.js / vistaPrevia_Grafico.js,
-//  exportWord_Sin_Grafico.js / exportWord_Grafico.js (redefine sus propias
-//  copias internas de fmtDate/fmtDateLong/val porque el Word arma el
-//  documento con datos ya leídos del DOM al momento de exportar — ver nota
-//  en exportWord*.js), script_Sin_Grafico.js / script_Grafico.js
+//  Helpers de formato.
 // ============================================================
 // ---------- Helpers de formato ----------
 function fmtDate(iso){

@@ -2,7 +2,6 @@
 //  SM CONSULTORES (con gráfico) – grafico_Grafico.js
 //  Dibuja el gráfico de competencias (SVG, 7 estilos posibles) y lo
 //  rasteriza a PNG para insertarlo en el Word.
-//  Exclusivo de esta variante (no tiene par en "sin gráfico").
 //  Del que dependen: vistaPrevia_Grafico.js (llama a
 //  renderGraficoCompetencias), exportWord_Grafico.js (llama a
 //  generarImagenGraficoParaWord), tipoGrafico.js (lee/cambia la variable

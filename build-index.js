@@ -34,15 +34,6 @@ function getFolderDisplayName(folderPath, defaultName) {
   return defaultName;
 }
 
-// Versiones reemplazadas por otra (sin gráfico -> check "Mostrar gráfico"; UDE -> UDE nuevo):
-// siguen en el repo y abren por URL directa, pero no se listan en el menú.
-// Para volver a mostrarlas, sacar la ruta de esta lista.
-const OCULTOS_DEL_MENU = [
-  'generico/informe_generico.html',
-  'sm_consultores/generador_informe_psicolaboral.html',
-  'ude/generador_informe_psicolaboral.html'
-];
-
 function scanDirectory(currentPath, relativePath = '') {
   const items = fs.readdirSync(currentPath, { withFileTypes: true });
   const result = [];
@@ -60,7 +51,7 @@ function scanDirectory(currentPath, relativePath = '') {
         if (existente) existente.items.push(...subItems);
         else result.push({ type: 'folder', name, items: subItems });
       }
-    } else if (item.isFile() && item.name.endsWith('.html') && !OCULTOS_DEL_MENU.includes(itemRelativePath)) {
+    } else if (item.isFile() && item.name.endsWith('.html')) {
       const defaultTitle = item.name.replace('.html', '').replace(/[-_]/g, ' ');
       result.push({
         type: 'file',

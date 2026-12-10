@@ -6,10 +6,6 @@
 //  antes que este archivo)
 //  Depende de: utils.js, grafico_Grafico.js, tipoGrafico.js,
 //  vistaPrevia_Grafico.js, exportPdf_Grafico.js, exportWord_Grafico.js
-//
-//  NOTA DE ARQUITECTURA: ver la misma nota en script_Sin_Grafico.js sobre
-//  por qué este informe pasó a usar init() + DOMContentLoaded (antes no lo
-//  tenía) al dividirse en varios archivos.
 // ============================================================
 
 function init() {

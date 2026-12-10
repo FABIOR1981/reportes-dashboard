@@ -520,7 +520,7 @@ body.pdf-capturing .preview-panel {
   hr, table, tr, .classification-box, .classification-obs, .grafico-aspectos {
     page-break-inside: avoid;
   }
-  /* Ver comentario en style.css: .classification-box y .classification-obs
+  /* .classification-box y .classification-obs
      son dos <div> separados — page-break-after:avoid en el primero evita
      que el salto de página caiga justo entre los dos. */
   .classification-box {

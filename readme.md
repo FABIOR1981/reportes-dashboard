@@ -27,10 +27,10 @@ reportes-dashboard/
     │   ├── botonera.js     # Guardar, cargar, ortografía, limpiar y exportar
     │   ├── diccionario-base.js
     │   └── vendor/         # Copias locales de html2canvas, jsPDF y docx
-    ├── generico/           # Informe genérico, con variantes con/sin gráfico
-    ├── sm_consultores/     # Informe psicolaboral, con variantes con/sin gráfico
+    ├── generico/           # Informe genérico
+    ├── sm_consultores/     # Informe psicolaboral
     ├── sm_consultores_ace/ # Informe psicolaboral ACE (gráfico de columnas, 3 páginas)
-    └── ude/                # Informe psicolaboral
+    └── ude_nuevo/          # Informe psicolaboral UDE
 ```
 
 ---
