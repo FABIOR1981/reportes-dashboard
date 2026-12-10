@@ -456,30 +456,25 @@
   height: 22px;
 }
   .firma-block{
-    text-align:right;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:40px;
     margin-top:14px;
-    padding-right:20px;
   }
-  .firma-block .firma-cursive{
-    font-family:'Brush Script MT','Segoe Script', cursive;
-    font-size:34px;
-    color:#26343a;
-    line-height:1;
+  .firmante{width:270px; text-align:center;}
+  .firmante img{width:120px; height:auto;}
+  .firmante-etiqueta{
+    border-top:1px solid #7f8c8d;
+    padding-top:4px;
+    font-size:11.5px;
+    font-weight:600;
+    color:var(--teal-text);
   }
-  .firma-block .firma-caps{
-    font-family:Arial, sans-serif;
-    font-size:8.5px;
-    letter-spacing:3px;
-    color:#8a9599;
-    margin-top:2px;
-  }
-  .firma-block .firma-tiny{
-    font-family:Arial, sans-serif;
-    font-size:6px;
-    letter-spacing:1.5px;
-    color:#b7c0c3;
-    margin-top:1px;
-  }
+  .firmante-consultora{font-size:10px; color:#5d6d7e;}
+  #panel textarea#elaboradoPor{min-height:0;}
+  #panel textarea[readonly]{background:#f0f1f3; color:#666; cursor:not-allowed;}
+  #out-elaboradoPor{white-space:pre-line;}
 
 /* Campos de texto ampliados */
 #enfoqueTexto,

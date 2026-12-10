@@ -9,6 +9,12 @@
 // ============================================================
 
 function init() {
+  Firmas.init({
+    contenedor: document.getElementById('firmantes'),
+    campoElaborado: document.getElementById('elaboradoPor'),
+    alCambiar: renderPreview
+  });
+
   // ---------- Carga inicial de competencias por defecto ----------
   defaultComps.forEach(addCompBlock);
   renderPreview();
@@ -35,7 +41,7 @@ function init() {
     camposGuardables: ['fechaInforme','elaboradoPor','consultoria','logoNombre','logoLeyenda',
       'nombre','cargoPostulacion','fechaNac','edad','ci','contacto',
       'fechaEval','horaEval','solicitante',
-      'enfoqueTexto','conclusionTexto','oportunidadTexto','mostrarGrafico'],
+      'enfoqueTexto','conclusionTexto','oportunidadTexto','mostrarGrafico', ...Firmas.ids],
     camposNoLimpiar: ['logoNombre','logoLeyenda'],
     camposOrtografia: [
       {id:'enfoqueTexto', label:'Enfoque / Objetivo'},
@@ -51,9 +57,11 @@ function init() {
     },
     onResetExtra: function() {
       document.getElementById('compContainer').innerHTML = '';
+      Firmas.reiniciar();
       renderPreview();
     },
     onLoadExtra: function(data) {
+      Firmas.alCargar(data);
       // Si el JSON trae competencias guardadas (formato nuevo), reconstruir
       // los bloques desde cero. Si no las trae (JSON viejo), dejamos los
       // bloques actuales tal cual están en pantalla.

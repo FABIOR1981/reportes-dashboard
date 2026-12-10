@@ -107,23 +107,7 @@ window.downloadWord = async function() {
       return { top: b, bottom: b, left: b, right: b };
     }
 
-    // ---------- Imágenes del DOM ----------
-    async function getImageData(selector, maxW) {
-      const el = document.querySelector(selector);
-      if (!el || !el.src) return null;
-      try {
-        const img = new Image();
-        img.src = el.src;
-        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
-        const ratio = img.height / img.width;
-        const w = Math.min(img.width, maxW);
-        const h = Math.round(w * ratio);
-        const resp = await fetch(el.src);
-        const buf = await resp.arrayBuffer();
-        return { buf, w, h };
-      } catch (e) { return null; }
-    }
-
+    // ---------- Imágenes ----------
     async function getStaticImageData(path, width) {
       const response = await fetch(path);
       if (!response.ok) throw new Error('No se pudo cargar ' + path);
@@ -191,7 +175,8 @@ window.downloadWord = async function() {
     const oportunidadTexto = v('oportunidadTexto');
 
     const headerImg = await getHeaderImageData(logoNombre, logoLeyenda);
-    const firmaImg  = await getImageData('#out-firmaImg', 140);
+    const firmantes = await Promise.all(Firmas.elegidos().map(async f =>
+      ({ ...f, img: await getStaticImageData(f.imagen, 140) })));
     const tablaImg  = await getStaticImageData('img/tabla.png', 60);
     const dianaImg  = await getStaticImageData('img/diana.png', 60);
 
@@ -251,7 +236,8 @@ window.downloadWord = async function() {
           borders: noBorders(),
           children: [new Paragraph({ children: [
             new TextRun({ text: 'Elaborado por: ', color: INK, size: 19, font: 'Calibri' }),
-            new TextRun({ text: elaboradoPor || '–', bold: true, color: INK, size: 19, font: 'Calibri' })
+            ...(elaboradoPor || '–').split('\n').map((linea, i) =>
+              new TextRun({ text: linea, break: i ? 1 : 0, bold: true, color: INK, size: 19, font: 'Calibri' }))
           ]})]
         }),
         new TableCell({
@@ -577,29 +563,35 @@ window.downloadWord = async function() {
       })
     ];
 
-    if (firmaImg) {
-      firmaParagraphs.push(new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 200 },
-        children: [new ImageRun({ data: firmaImg.buf, transformation: { width: firmaImg.w, height: firmaImg.h } })]
+    if (firmantes.length) {
+      const ancho = Math.floor(100 / firmantes.length);
+      const celda = f => new TableCell({
+        width: { size: ancho, type: WidthType.PERCENTAGE },
+        borders: noBorders(),
+        children: [
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 200 },
+            children: [new ImageRun({ data: f.img.buf, transformation: { width: f.img.w, height: f.img.h } })]
+          }),
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            indent: { left: 200, right: 200 },
+            border: { top: { style: BorderStyle.SINGLE, size: 6, color: '7F8C8D', space: 4 } },
+            children: [new TextRun({ text: f.etiqueta, bold: true, color: TEAL, size: 20, font: 'Calibri' })]
+          }),
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            children: [new TextRun({ text: consultoria || '[Consultoría]', color: GRAY, size: 17, font: 'Calibri' })]
+          })
+        ]
+      });
+      firmaParagraphs.push(new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [new TableRow({ children: firmantes.map(celda) })]
       }));
     }
 
-    firmaParagraphs.push(new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { before: 100 },
-      border: { top: { style: BorderStyle.SINGLE, size: 6, color: '7F8C8D', space: 4 } },
-      children: [new TextRun({ text: '\u00A0' })]
-    }));
-    firmaParagraphs.push(new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { before: 80 },
-      children: [new TextRun({ text: elaboradoPor || '[Nombre del evaluador]', bold: true, color: TEAL, size: 22, font: 'Calibri' })]
-    }));
-    firmaParagraphs.push(new Paragraph({
-      alignment: AlignmentType.CENTER,
-      children: [new TextRun({ text: consultoria || '[Consultoría]', color: GRAY, size: 17, font: 'Calibri' })]
-    }));
     firmaParagraphs.push(new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { before: 300 },
