@@ -474,8 +474,7 @@
   .firmante-consultora{font-size:10px; color:#5d6d7e;}
   #panel textarea#elaboradoPor{min-height:0;}
   #panel textarea[readonly]{background:#f0f1f3; color:#666; cursor:not-allowed;}
-  .elaborado{display:flex; align-items:flex-start; gap:4px;}
-  #out-elaboradoPor{white-space:pre-line;}
+  #out-elaboradoPor{display:block; white-space:pre-line;}
 
 /* Campos de texto ampliados */
 #enfoqueTexto,

@@ -25,7 +25,7 @@ window.downloadWord = async function() {
     const {
       Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
       WidthType, BorderStyle, AlignmentType, VerticalAlign, ShadingType,
-      ImageRun, PageBreak, Tab
+      ImageRun, PageBreak
     } = docx;
 
     // ---------- Helpers ----------
@@ -234,14 +234,10 @@ window.downloadWord = async function() {
         new TableCell({
           width: { size: 65, type: WidthType.PERCENTAGE },
           borders: noBorders(),
-          children: [new Paragraph({
-            // sangría francesa: los renglones siguientes quedan debajo del primer nombre
-            indent: { left: 1350, hanging: 1350 },
-            children: [
+          children: [new Paragraph({ children: [
             new TextRun({ text: 'Elaborado por:', color: INK, size: 19, font: 'Calibri' }),
-            new TextRun({ children: [new Tab()], size: 19, font: 'Calibri' }),
             ...(elaboradoPor || '–').split('\n').map((linea, i) =>
-              new TextRun({ text: linea, break: i ? 1 : 0, bold: true, color: INK, size: 19, font: 'Calibri' }))
+              new TextRun({ text: linea, break: 1, bold: true, color: INK, size: 19, font: 'Calibri' }))
           ]})]
         }),
         new TableCell({
