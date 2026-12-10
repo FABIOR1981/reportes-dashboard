@@ -25,7 +25,7 @@ window.downloadWord = async function() {
     const {
       Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
       WidthType, BorderStyle, AlignmentType, VerticalAlign, ShadingType,
-      ImageRun, PageBreak
+      ImageRun, PageBreak, Tab
     } = docx;
 
     // ---------- Helpers ----------
@@ -232,16 +232,20 @@ window.downloadWord = async function() {
       width: { size: 100, type: WidthType.PERCENTAGE },
       rows: [new TableRow({ children: [
         new TableCell({
-          width: { size: 50, type: WidthType.PERCENTAGE },
+          width: { size: 65, type: WidthType.PERCENTAGE },
           borders: noBorders(),
-          children: [new Paragraph({ children: [
-            new TextRun({ text: 'Elaborado por: ', color: INK, size: 19, font: 'Calibri' }),
+          children: [new Paragraph({
+            // sangría francesa: los renglones siguientes quedan debajo del primer nombre
+            indent: { left: 1350, hanging: 1350 },
+            children: [
+            new TextRun({ text: 'Elaborado por:', color: INK, size: 19, font: 'Calibri' }),
+            new TextRun({ children: [new Tab()], size: 19, font: 'Calibri' }),
             ...(elaboradoPor || '–').split('\n').map((linea, i) =>
               new TextRun({ text: linea, break: i ? 1 : 0, bold: true, color: INK, size: 19, font: 'Calibri' }))
           ]})]
         }),
         new TableCell({
-          width: { size: 50, type: WidthType.PERCENTAGE },
+          width: { size: 35, type: WidthType.PERCENTAGE },
           borders: noBorders(),
           children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
             new TextRun({ text: 'Consultoría: ', color: INK, size: 19, font: 'Calibri' }),
