@@ -236,7 +236,7 @@ window.downloadWord = async function() {
           borders: noBorders(),
           children: [new Paragraph({ children: [
             new TextRun({ text: 'Elaborado por:', color: INK, size: 19, font: 'Calibri' }),
-            ...(elaboradoPor || '–').split('\n').map((linea, i) =>
+            ...(elaboradoPor || '–').split('\n').map(linea =>
               new TextRun({ text: linea, break: 1, bold: true, color: INK, size: 19, font: 'Calibri' }))
           ]})]
         }),
