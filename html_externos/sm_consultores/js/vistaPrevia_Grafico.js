@@ -15,8 +15,6 @@ const defaultComps = [
 
 const compContainer = document.getElementById('compContainer');
 
-const escaparTexto = texto => texto.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
 function addCompBlock(data){
   data = data || {nombre:"", puntaje:3, maximo:5, desc:""};
   const div = document.createElement('div');
@@ -43,12 +41,7 @@ function renderPreview(){
   setText('out-fechaInforme', fmtDateLong(val('fechaInforme')));
   setText('out-elaboradoPor', val('elaboradoPor'));
   setText('out-consultoria', val('consultoria'));
-  document.getElementById('out-firmas').innerHTML = Firmas.elegidos().map(f => `
-    <div class="firmante">
-      <img src="${f.imagen}" alt="">
-      <div class="firmante-etiqueta">${f.etiqueta}</div>
-      <div class="firmante-consultora">${escaparTexto(val('consultoria'))}</div>
-    </div>`).join('');
+  document.getElementById('out-firmas').innerHTML = Firmas.html(() => [val('consultoria')]);
 
   // logo de marca: nombre (partido en 2 líneas por palabra) + leyenda
   const logoNombreVal = (val('logoNombre') || 'Shalon Morales').trim();

@@ -60,6 +60,7 @@ function updatePreview() {
   setText('out-fechaInforme', fmtDateLong(val('fechaInforme')));
   setText('out-elaboradoPor', val('elaboradoPor'));
   setText('out-consultoria', val('consultoria'));
+  document.getElementById('out-firmas').innerHTML = Firmas.html(() => [val('consultoria')]);
 
   // Logo: 1ª palabra / resto en la 2ª línea, igual que el Word
   const palabras = (val('logoNombre') || 'Shalon Morales').trim().split(/\s+/);

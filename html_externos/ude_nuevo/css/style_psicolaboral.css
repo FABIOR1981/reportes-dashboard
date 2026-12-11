@@ -61,11 +61,9 @@ textarea{resize:vertical;min-height:90px;}
 .recom-table td{border:1px solid var(--border);padding:10px 14px;font-size:12.5px;}
 .recom-table td:first-child{background:var(--primary-light);font-weight:600;color:var(--primary-dark);width:55%;}
 .recom-table td:last-child{text-align:center;font-weight:700;color:var(--primary-dark);}
-.firma-block{margin-top:50px;text-align:center;}
-.firma-line{width:280px;border-top:1px solid var(--ink);margin:0 auto 8px auto;padding-top:8px;}
-.firma-nombre{font-size:13px;font-weight:700;color:var(--ink);}
-.firma-cargo{font-size:11px;color:var(--muted);margin-top:2px;}
-.firma-mat{font-size:10px;color:#95a5a6;margin-top:1px;}
+.firma-block{margin-top:30px;--firma-color:var(--primary-dark);}
+.doc-header .institution{white-space:pre-line;}
+.doc-header .institution.varios{font-size:15px;}
 .info-box{background:#f8f9f9;border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:25px;}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;}
 .info-item{display:flex;gap:6px;}

@@ -11,6 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
 <script>window.docx || document.write('<script src="../_shared/vendor/docx.umd.min.js"><\/script>')</script>
 <link rel="stylesheet" href="css/style_psicolaboral.css">
+<link rel="stylesheet" href="../_shared/firmas.css">
 
   <link rel="stylesheet" href="../_shared/botonera.css">
   <script src="../_shared/diccionario-base.js"></script>
@@ -71,13 +72,14 @@
   </fieldset>
 
   <fieldset>
+    <legend>Firmas</legend>
+    <div id="firmantes"></div>
+  </fieldset>
+
+  <fieldset>
     <legend>Datos del profesional</legend>
-    <div class="row2">
-      <div><label>Nombre completo</label><input type="text" id="profNombre" value="Lic. Psic. Rita Morales"></div>
-      <div><label>Celular</label><input type="text" id="profCel" value="099140274"></div>
-    </div>
-    <label>Especialidad / Cargo</label>
-    <input type="text" id="profCargo" value="Licenciada en Psicología - Especializada en Selección de Personal" spellcheck="true">
+    <label>Nombre en el encabezado</label>
+    <textarea id="profNombre" class="nombres-firmantes" rows="2">Lic. Psic. Rita Morales</textarea>
   </fieldset>
 
   <div class="btn-toolbar" id="actions"></div>
@@ -135,17 +137,13 @@
 
     <p style="margin-top:20px;font-size:11px;white-space:nowrap;">Dicho informe debe mantener la reserva confidencial como es habitual, siendo de uso exclusivo del directorio de UDE.</p>
 
-    <div class="firma-block">
-      <div class="firma-line"></div>
-      <div class="firma-nombre" id="prevProfNombre">Lic. Psic. Rita Morales</div>
-      <div class="firma-cargo" id="prevProfCargo">Licenciada en Psicología</div>
-      <div class="firma-mat" id="prevProfMat">Especializada en Selección de Personal - Cel. 099140274</div>
-    </div>
+    <div class="firma-block" id="out-firmas"></div>
 
     <div class="page-number">1</div>
   </div>
 </div>
 
+<script src="../_shared/firmas.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/vistaPrevia.js"></script>
 <script src="js/exportPdf.js"></script>

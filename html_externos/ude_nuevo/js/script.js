@@ -16,8 +16,14 @@
 // ============================================================
 
 function init() {
+  Firmas.init({
+    contenedor: document.getElementById('firmantes'),
+    campoNombres: document.getElementById('profNombre'),
+    alCambiar: updatePreview
+  });
+
 // ---------- Listeners robustos para CADA tipo de campo ----------
-var camposTexto = ['ciudad','institucion','tituloInforme','prefijo','apellidos','nombres','cargo','ci','contacto','profNombre','profCel','profCargo'];
+var camposTexto = ['ciudad','institucion','tituloInforme','prefijo','apellidos','nombres','cargo','ci','contacto','profNombre'];
 for (var i = 0; i < camposTexto.length; i++) {
   var el = document.getElementById(camposTexto[i]);
   if (el) {
@@ -59,13 +65,12 @@ for (var i = 0; i < radios.length; i++) {
 Botonera.init({
   camposGuardables: ['ciudad','fechaInforme','institucion','tituloInforme','prefijo',
     'apellidos','nombres','cargo','ci','fechaNacimiento','contacto',
-    'evaluacion','conclusion','profNombre','profCel','profCargo'],
+    'evaluacion','conclusion','profNombre', ...Firmas.ids],
   camposOrtografia: [
     {id:'tituloInforme', label:'Título del informe'},
     {id:'cargo', label:'Cargo al que postula'},
     {id:'evaluacion', label:'Texto de evaluación'},
-    {id:'conclusion', label:'Conclusión'},
-    {id:'profCargo', label:'Especialidad / Cargo profesional'}
+    {id:'conclusion', label:'Conclusión'}
   ],
   nombreArchivoBase: 'informe',
   nombreArchivo: function() {
@@ -75,11 +80,13 @@ Botonera.init({
     return [Botonera.fechaHoy(), ...partes].join('_');
   },
   onResetExtra: function() {
+    Firmas.reiniciar();
     document.getElementById('prefijo').value = 'al';
     document.getElementById('fechaInforme').value = new Date().toISOString().slice(0,10);
     updatePreview();
   },
-  onLoadExtra: function() {
+  onLoadExtra: function(data) {
+    Firmas.alCargar(data);
     updatePreview();
   }
 });

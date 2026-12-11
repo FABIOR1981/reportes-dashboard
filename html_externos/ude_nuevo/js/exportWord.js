@@ -44,8 +44,6 @@ window.downloadWord = async function(){
     var evaluacion = document.getElementById('evaluacion').value;
     var conclusion = document.getElementById('conclusion').value;
     var profNombre = document.getElementById('profNombre').value;
-    var profCel = document.getElementById('profCel').value;
-    var profCargo = document.getElementById('profCargo').value;
     var recEl = document.querySelector('input[name="recom"]:checked');
     var recVal = recEl ? recEl.value : 'Recomendable';
 
@@ -66,7 +64,9 @@ window.downloadWord = async function(){
       new Paragraph({
         alignment: AlignmentType.RIGHT,
         spacing: { before: 120 },
-        children: [new TextRun({ text: (profNombre || '[Nombre del profesional]').toUpperCase(), bold: true, color: NAVY, size: 36 })]
+        children: (profNombre || '[Nombre del profesional]').toUpperCase().split('\n').map(function(linea, i, todas){
+          return new TextRun({ text: linea, break: i ? 1 : 0, bold: true, color: NAVY, size: todas.length > 1 ? 26 : 36 });
+        })
       }),
       new Paragraph({
         alignment: AlignmentType.RIGHT,
@@ -179,27 +179,10 @@ window.downloadWord = async function(){
       new Paragraph({
         spacing: { before: 200, after: 400 },
         children: [new TextRun({ text: 'Dicho informe debe mantener la reserva confidencial, como es habitual, siendo de uso exclusivo del directorio de UDE.', color: GRAY, size: 18 })]
-      }),
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 400 },
-        border: { top: { style: BorderStyle.SINGLE, size: 6, color: '7F8C8D', space: 4 } },
-        children: [new TextRun({ text: '\u00A0' })]
-      }),
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 100 },
-        children: [new TextRun({ text: profNombre || '[Nombre del evaluador]', bold: true, color: NAVY, size: 22 })]
-      }),
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        children: [new TextRun({ text: profCargo || '[Cargo del evaluador]', color: GRAY, size: 17 })]
-      }),
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        children: [new TextRun({ text: profCel ? 'Cel. ' + profCel : '', color: GRAY, size: 17 })]
       })
     ];
+    var tablaFirmas = await Firmas.tablaWord(function(f){ return f.detalle; }, NAVY);
+    if (tablaFirmas) footerParagraphs.push(tablaFirmas);
 
     var doc = new Document({
       sections: [{

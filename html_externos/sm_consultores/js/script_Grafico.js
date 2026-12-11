@@ -11,7 +11,7 @@
 function init() {
   Firmas.init({
     contenedor: document.getElementById('firmantes'),
-    campoElaborado: document.getElementById('elaboradoPor'),
+    campoNombres: document.getElementById('elaboradoPor'),
     alCambiar: renderPreview
   });
 

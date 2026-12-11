@@ -9,6 +9,11 @@
 // ============================================================
 
 function init() {
+  Firmas.init({
+    contenedor: document.getElementById('firmantes'),
+    alCambiar: updatePreview
+  });
+
   // Setear fecha ANTES de Botonera.init()
   const fechaInput = document.getElementById('fechaInforme');
   if (fechaInput && !fechaInput.value) {
@@ -17,8 +22,8 @@ function init() {
 
   const campos = [
     'tituloInforme', 'destinatario', 'fechaInforme', 'resumen', 'desarrollo',
-    'conclusion', 'clasifObservaciones', 'firmanteNombre', 'firmanteCargo', 'firmanteContacto',
-    'chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion', 'chkFirma', 'mostrarGrafico'
+    'conclusion', 'clasifObservaciones',
+    'chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion', 'mostrarGrafico', ...Firmas.ids
   ];
 
   campos.forEach(function(id) {
@@ -57,8 +62,7 @@ function init() {
         { id: 'resumen', label: 'Resumen' },
         { id: 'desarrollo', label: 'Desarrollo / Observaciones' },
         { id: 'conclusion', label: 'Conclusión' },
-        { id: 'clasifObservaciones', label: 'Observaciones de la clasificación' },
-        { id: 'firmanteCargo', label: 'Cargo / Especialidad del firmante' }
+        { id: 'clasifObservaciones', label: 'Observaciones de la clasificación' }
       ],
       nombreArchivoBase: 'Informe_Generico_Grafico',
       onResetExtra: function() {
@@ -69,21 +73,25 @@ function init() {
         if (clasifObsWrapper) clasifObsWrapper.style.display = 'none';
 
         // Resetear todos los checkboxes de visibilidad
-        ['chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion', 'chkFirma'].forEach(function(id) {
+        ['chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion'].forEach(function(id) {
           const el = document.getElementById(id);
           if (el) el.checked = true;
         });
+        Firmas.reiniciar();
 
         updatePreview();
       },
       onLoadExtra: function(data) {
+        Firmas.alCargar(data);
+        // JSON anteriores con "Mostrar firma" desmarcado
+        if (data.chkFirma === false) Firmas.ids.forEach(function(id) { document.getElementById(id).checked = false; });
         if (Array.isArray(data.aspectos)) {
           document.getElementById('aspectosContainer').innerHTML = '';
           data.aspectos.forEach(addAspectoBlock);
           window.__datosCargados__ = true;
         }
         // Restaurar estado de checkboxes si vienen en el JSON
-        ['chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion', 'chkFirma'].forEach(function(id) {
+        ['chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion'].forEach(function(id) {
           if (data[id] !== undefined) {
             const el = document.getElementById(id);
             if (el) el.checked = data[id];
@@ -102,7 +110,7 @@ function init() {
           };
         });
         // Guardar estado de checkboxes
-        ['chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion', 'chkFirma'].forEach(function(id) {
+        ['chkResumen', 'chkDesarrollo', 'chkConclusion', 'chkClasificacion'].forEach(function(id) {
           const el = document.getElementById(id);
           if (el) data[id] = el.checked;
         });

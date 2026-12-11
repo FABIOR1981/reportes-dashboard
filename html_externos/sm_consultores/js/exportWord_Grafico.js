@@ -175,8 +175,7 @@ window.downloadWord = async function() {
     const oportunidadTexto = v('oportunidadTexto');
 
     const headerImg = await getHeaderImageData(logoNombre, logoLeyenda);
-    const firmantes = await Promise.all(Firmas.elegidos().map(async f =>
-      ({ ...f, img: await getStaticImageData(f.imagen, 140) })));
+    const tablaFirmas = await Firmas.tablaWord(() => [consultoria || '[Consultoría]'], TEAL);
     const tablaImg  = await getStaticImageData('img/tabla.png', 60);
     const dianaImg  = await getStaticImageData('img/diana.png', 60);
 
@@ -563,34 +562,7 @@ window.downloadWord = async function() {
       })
     ];
 
-    if (firmantes.length) {
-      const ancho = Math.floor(100 / firmantes.length);
-      const celda = f => new TableCell({
-        width: { size: ancho, type: WidthType.PERCENTAGE },
-        borders: noBorders(),
-        children: [
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            spacing: { before: 200 },
-            children: [new ImageRun({ data: f.img.buf, transformation: { width: f.img.w, height: f.img.h } })]
-          }),
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            indent: { left: 200, right: 200 },
-            border: { top: { style: BorderStyle.SINGLE, size: 6, color: '7F8C8D', space: 4 } },
-            children: [new TextRun({ text: f.etiqueta, bold: true, color: TEAL, size: 20, font: 'Calibri' })]
-          }),
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            children: [new TextRun({ text: consultoria || '[Consultoría]', color: GRAY, size: 17, font: 'Calibri' })]
-          })
-        ]
-      });
-      firmaParagraphs.push(new Table({
-        width: { size: 100, type: WidthType.PERCENTAGE },
-        rows: [new TableRow({ children: firmantes.map(celda) })]
-      }));
-    }
+    if (tablaFirmas) firmaParagraphs.push(tablaFirmas);
 
     firmaParagraphs.push(new Paragraph({
       alignment: AlignmentType.CENTER,

@@ -1,4 +1,10 @@
 function init() {
+  Firmas.init({
+    contenedor: document.getElementById('firmantes'),
+    campoNombres: document.getElementById('elaboradoPor'),
+    alCambiar: updatePreview
+  });
+
   // Fecha del informe: hoy, si el usuario no la cargó
   const fechaInf = document.getElementById('fechaInforme');
   if (!fechaInf.value) {
@@ -26,7 +32,7 @@ function init() {
     camposGuardables: ['fechaInforme', 'elaboradoPor', 'consultoria', 'logoNombre', 'logoLeyenda',
       'nombre', 'cargoPostulacion', 'ci', 'contacto',
       'fechaEval', 'horaEval', 'solicitante', 'objetivoTexto',
-      'enfoqueTexto', 'fortalezasTexto', 'debilidadesTexto', 'pieGraficoTexto', 'conclusionTexto', 'mostrarGrafico'],
+      'enfoqueTexto', 'fortalezasTexto', 'debilidadesTexto', 'pieGraficoTexto', 'conclusionTexto', 'mostrarGrafico', ...Firmas.ids],
     camposNoLimpiar: ['logoNombre', 'logoLeyenda'],
     camposOrtografia: [
       { id: 'objetivoTexto', label: 'Objetivo' },
@@ -46,9 +52,11 @@ function init() {
     onResetExtra: function () {
       clasifManual = false;
       compContainer.innerHTML = '';
+      Firmas.reiniciar();
       updatePreview();
     },
     onLoadExtra: function (data) {
+      Firmas.alCargar(data);
       if (Array.isArray(data.competencias)) {
         compContainer.innerHTML = '';
         data.competencias.forEach(addCompBlock);

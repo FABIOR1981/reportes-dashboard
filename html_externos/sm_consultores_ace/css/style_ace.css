@@ -219,8 +219,7 @@ textarea{resize:vertical; min-height:140px;}
 .clasif-a{background:var(--lavender);}
 .clasif-b{background:#f7f8fc;}
 .checkmark{width:22px; height:22px;}
-.firma-block{text-align:right; margin-top:40px; padding-right:30px;}
-.firma-block img{width:150px; height:auto;}
+.firma-block{margin-top:30px; --firma-color:var(--teal);}
 .lista-fortalezas{font-size:12.5px; line-height:1.6; margin:0 0 14px 0; padding-left:26px; text-align:justify; hyphens:auto;}
 .grafico-titulo{font-size:14px; font-weight:700; margin:22px 0 10px 0;}
 
@@ -307,7 +306,6 @@ textarea{resize:vertical; min-height:140px;}
   .clasif-wrap { margin-bottom: 0; }
   .clasif-row { padding: 10px; }
   .firma-block { margin-top: 6px; }
-  .firma-block img { width: 130px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page {
     size: A4;

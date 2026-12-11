@@ -122,21 +122,8 @@ function updatePreviewFn() {
     secClasificacion.style.display = 'none';
   }
 
-  // Firma del firmante
-  const secFirma = document.getElementById('secFirma');
-  const chkFirma = document.getElementById('chkFirma').checked;
-  const firmanteNombre = document.getElementById('firmanteNombre').value.trim();
-  const firmanteCargo = document.getElementById('firmanteCargo').value.trim();
-  const firmanteContacto = document.getElementById('firmanteContacto').value.trim();
-
-  if (chkFirma && (firmanteNombre || firmanteCargo || firmanteContacto)) {
-    document.getElementById('prevFirmanteNombre').textContent = firmanteNombre;
-    document.getElementById('prevFirmanteCargo').textContent = firmanteCargo;
-    document.getElementById('prevFirmanteContacto').textContent = firmanteContacto;
-    secFirma.style.display = 'block';
-  } else {
-    secFirma.style.display = 'none';
-  }
+  document.getElementById('out-firmas').innerHTML = Firmas.html(f => f.detalle);
+  document.getElementById('secFirma').style.display = Firmas.elegidos().length ? 'block' : 'none';
 
   // Aspectos dinámicos
   const secAspectos = document.getElementById('secAspectos');

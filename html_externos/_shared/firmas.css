@@ -1,0 +1,19 @@
+.firma-block{display:flex; justify-content:center; align-items:flex-start; gap:40px;}
+.firmante{width:270px; text-align:center;}
+.firmante img{width:120px; height:auto;}
+.firmante-etiqueta{
+  border-top:1px solid #7f8c8d;
+  padding-top:4px;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--firma-color, #1f2937);
+}
+.firmante-detalle{font-size:10px; line-height:1.4; color:#5d6d7e;}
+
+textarea.nombres-firmantes{min-height:0;}
+#panel textarea.nombres-firmantes[readonly]{background:#f0f1f3; color:#666; cursor:not-allowed;}
+#out-elaboradoPor{display:block; white-space:pre-line;}
+
+@media print{
+  .firmante img{width:100px;}
+}

@@ -176,7 +176,8 @@ window.downloadWord = async function () {
       width: pct(100),
       rows: [new TableRow({ children: [
         new TableCell({ width: pct(50), borders: noBorders(), children: [new Paragraph({ children: [
-          run('Elaborado por: ', { size: 19 }), run(elaboradoPor || '–', { size: 19, bold: true })
+          run('Elaborado por:', { size: 19 }),
+          ...(elaboradoPor || '–').split('\n').map(linea => run(linea, { size: 19, bold: true, break: 1 }))
         ] })] }),
         new TableCell({ width: pct(50), borders: noBorders(), children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
           run('Consultoría: ', { size: 19 }), run(consultoria || '–', { size: 19, bold: true })
@@ -187,20 +188,6 @@ window.downloadWord = async function () {
     const fortalezas = v('fortalezasTexto').split(/\r?\n/).filter(t => t.trim()).map(t => new Paragraph({
       bullet: { level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 60 }, children: [run(t.trim())]
     }));
-
-    // La firma es opcional: img/firma.png
-    async function firma() {
-      try {
-        const r = await fetch('img/firma.png');
-        if (!r.ok) return null;
-        const blob = await r.blob();
-        const bmp = await createImageBitmap(blob);
-        const w = 140, h = Math.round(w * bmp.height / bmp.width);
-        bmp.close();
-        return { buf: await blob.arrayBuffer(), w: w, h: h };
-      } catch (e) { return null; }
-    }
-    const firmaImg = await firma();
 
     const datosGrafico = competencias.filter(c => c.nombre && parseFloat(c.maximo) > 0)
       .map(c => ({ nombre: c.nombre, puntaje: parseFloat(c.puntaje) || 0, maximo: parseFloat(c.maximo) }));
@@ -241,10 +228,8 @@ window.downloadWord = async function () {
       ] })].concat(['RECOMENDABLE', 'RECOMENDABLE CON OBSERVACIÓN', 'NO RECOMENDABLE'].map(clasifRow))
     });
 
-    const cierre = (firmaImg ? [new Paragraph({
-      alignment: AlignmentType.RIGHT, spacing: { before: 400 },
-      children: [new ImageRun({ data: firmaImg.buf, transformation: { width: firmaImg.w, height: firmaImg.h } })]
-    })] : []);
+    const tablaFirmas = await Firmas.tablaWord(() => [consultoria || '[Consultoría]'], TEAL);
+    const cierre = tablaFirmas ? [new Paragraph({ spacing: { before: 200 } }), tablaFirmas] : [];
 
     // Numeración automática (Página X/Y) en el pie de cada hoja
     const pie = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [

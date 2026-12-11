@@ -219,30 +219,8 @@ window.downloadWord = async function() {
     }
 
     // Firma
-    const chkFirma = document.getElementById('chkFirma').checked;
-    const firmanteNombre = document.getElementById('firmanteNombre').value.trim();
-    const firmanteCargo = document.getElementById('firmanteCargo').value.trim();
-    const firmanteContacto = document.getElementById('firmanteContacto').value.trim();
-    if (chkFirma && (firmanteNombre || firmanteCargo || firmanteContacto)) {
-      children.push(new docx.Paragraph({ text: '' }));
-      children.push(new docx.Paragraph({ text: '' }));
-      children.push(new docx.Paragraph({
-        text: '_______________________',
-        alignment: center
-      }));
-      if (firmanteNombre) {
-        children.push(new docx.Paragraph({
-          children: [new docx.TextRun({ text: firmanteNombre, bold: true })],
-          alignment: center
-        }));
-      }
-      if (firmanteCargo) {
-        children.push(new docx.Paragraph({ text: firmanteCargo, alignment: center }));
-      }
-      if (firmanteContacto) {
-        children.push(new docx.Paragraph({ text: firmanteContacto, alignment: center }));
-      }
-    }
+    const tablaFirmas = await Firmas.tablaWord(f => f.detalle, '1F2937');
+    if (tablaFirmas) children.push(new docx.Paragraph({ text: '' }), tablaFirmas);
 
     // ============================================================
     //  FIX: Márgenes de página en el documento

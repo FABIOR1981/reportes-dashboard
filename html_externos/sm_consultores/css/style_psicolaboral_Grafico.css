@@ -455,26 +455,7 @@
   width: 22px;
   height: 22px;
 }
-  .firma-block{
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    gap:40px;
-    margin-top:14px;
-  }
-  .firmante{width:270px; text-align:center;}
-  .firmante img{width:120px; height:auto;}
-  .firmante-etiqueta{
-    border-top:1px solid #7f8c8d;
-    padding-top:4px;
-    font-size:11.5px;
-    font-weight:600;
-    color:var(--teal-text);
-  }
-  .firmante-consultora{font-size:10px; color:#5d6d7e;}
-  #panel textarea#elaboradoPor{min-height:0;}
-  #panel textarea[readonly]{background:#f0f1f3; color:#666; cursor:not-allowed;}
-  #out-elaboradoPor{display:block; white-space:pre-line;}
+  .firma-block{margin-top:14px; --firma-color:var(--teal-text);}
 
 /* Campos de texto ampliados */
 #enfoqueTexto,

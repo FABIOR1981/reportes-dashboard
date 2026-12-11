@@ -19,8 +19,6 @@ function updatePreview(){
   var evaluacion = document.getElementById('evaluacion').value;
   var conclusion = document.getElementById('conclusion').value;
   var profNombre = document.getElementById('profNombre').value;
-  var profCel = document.getElementById('profCel').value;
-  var profCargo = document.getElementById('profCargo').value;
 
   var nombreCompleto = (apellidos + ' ' + nombres).trim() || '[Nombre del postulante]';
   var fechaStr = fecha ? fmtFecha(fecha) : '';
@@ -28,6 +26,7 @@ function updatePreview(){
   // Encabezado
   document.getElementById('prevCiudadFecha').textContent = ciudad + (fechaStr ? ', ' + fechaStr : '');
   document.getElementById('prevInstitucion').textContent = profNombre || '[Nombre del profesional]';
+  document.getElementById('prevInstitucion').classList.toggle('varios', profNombre.trim().includes('\n'));
   document.getElementById('prevTitulo').textContent = titulo || 'Informe de Evaluación Psicolaboral';
 
   // Info-box
@@ -67,8 +66,5 @@ function updatePreview(){
   document.getElementById('prevRec2').innerHTML = '<span class="check-box' + (recVal==='Recomendable con Observación'?' checked':'') + '"></span>';
   document.getElementById('prevRec3').innerHTML = '<span class="check-box' + (recVal==='No Recomendable'?' checked':'') + '"></span>';
 
-  // Firma
-  document.getElementById('prevProfNombre').textContent = profNombre || '[Nombre del evaluador]';
-  document.getElementById('prevProfCargo').textContent = profCargo || '[Cargo del evaluador]';
-  document.getElementById('prevProfMat').textContent = profCel ? 'Cel. ' + profCel : '';
+  document.getElementById('out-firmas').innerHTML = Firmas.html(f => f.detalle);
 }

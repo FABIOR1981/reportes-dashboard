@@ -8,6 +8,7 @@
   <script>window.docx || document.write('<script src="../_shared/vendor/docx.umd.min.js"><\/script>')</script>
   <link rel="stylesheet" href="../_shared/botonera.css">
   <link rel="stylesheet" href="css/style_ace.css">
+  <link rel="stylesheet" href="../_shared/firmas.css">
   <script src="../_shared/diccionario-base.js"></script>
   <script src="../_shared/botonera.js"></script>
   <script src="../_shared/check-word.js"></script>
@@ -32,7 +33,12 @@
       <div><label>Leyenda bajo el logo</label><input type="text" id="logoLeyenda" value="CONSULTORES" readonly></div>
     </div>
     <label>Elaborado por</label>
-    <input type="text" id="elaboradoPor" value="Lic. Psic. Rita Morales" readonly spellcheck="true">
+    <textarea id="elaboradoPor" class="nombres-firmantes" rows="2" readonly spellcheck="true">Lic. Psic. Rita Morales</textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Firmas</legend>
+    <div id="firmantes"></div>
   </fieldset>
 
   <fieldset>
@@ -205,9 +211,7 @@ Se trata de un perfil con capacidades sólidas en comunicación y orientación a
       <div class="clasif-row clasif-b" id="chk-NOREC"></div>
     </div>
 
-    <div class="firma-block">
-      <img src="img/firma.png" alt="" onerror="this.style.display='none'">
-    </div>
+    <div class="firma-block" id="out-firmas"></div>
     <div class="page-number">Página 2/2</div>
   </div>
 
@@ -220,6 +224,7 @@ Se trata de un perfil con capacidades sólidas en comunicación y orientación a
   </svg>
 </template>
 
+<script src="../_shared/firmas.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/vistaprevia.js"></script>
 <script src="js/grafico_competencias.js"></script>
